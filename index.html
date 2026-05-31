@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>営業バイブル 抜粋版（60分講義用）</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic Pro', 'Meiryo', sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.85;
+    color: #1a1a2e;
+    background: #fff;
+  }
+
+  @page { size: A4; margin: 18mm 22mm 18mm 22mm; }
+  @media print {
+    .page-break { page-break-before: always; }
+    .no-break { page-break-inside: avoid; }
+    .cover { height: 100vh; }
+  }
+
+  /* ── 表紙 ── */
+  .cover {
+    min-height: 100vh;
+    background: #fff;
+    border-left: 8px solid #e94560;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 60px 60px 52px;
+  }
+  .cover .label {
+    font-size: 9pt;
+    letter-spacing: 0.25em;
+    color: #e94560;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .cover h1 {
+    font-size: 28pt;
+    font-weight: 700;
+    color: #0f3460;
+    line-height: 1.35;
+    margin-bottom: 10px;
+  }
+  .cover .subtitle {
+    font-size: 13pt;
+    color: #444;
+    margin-bottom: 32px;
+    padding-left: 2px;
+  }
+  .cover .meta {
+    font-size: 9pt;
+    color: #888;
+    line-height: 2;
+    border-top: 1px solid #dde;
+    padding-top: 20px;
+    margin-top: 4px;
+  }
+  .toc-box {
+    margin-top: 36px;
+    border: 1.5px solid #e0e4f0;
+    border-radius: 8px;
+    padding: 20px 24px;
+    max-width: 540px;
+  }
+  .toc-box .toc-title {
+    font-size: 9pt;
+    font-weight: 700;
+    color: #0f3460;
+    letter-spacing: 0.15em;
+    margin-bottom: 12px;
+  }
+  .toc-box table { width: 100%; font-size: 9pt; }
+  .toc-box td { padding: 3px 8px 3px 0; color: #444; }
+  .toc-box td:first-child { color: #e94560; font-weight: 700; white-space: nowrap; }
+
+  /* ── 章扉 ── */
+  .chapter-cover {
+    min-height: 60vh;
+    background: #fff;
+    border-left: 6px solid #e94560;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 48px 48px 48px 44px;
+    margin: 40px 0 0;
+  }
+  .chapter-cover .ch-num {
+    font-size: 10pt;
+    letter-spacing: 0.3em;
+    color: #e94560;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .chapter-cover h2 {
+    font-size: 22pt;
+    font-weight: 700;
+    color: #0f3460;
+    border: none;
+    padding: 0;
+    margin: 0 0 18px;
+    line-height: 1.35;
+  }
+  .chapter-cover .ch-desc {
+    font-size: 10pt;
+    color: #555;
+    line-height: 1.9;
+    max-width: 440px;
+  }
+  .chapter-cover .stats {
+    margin-top: 28px;
+    display: flex;
+    gap: 36px;
+  }
+  .stat-box {
+    border: 1.5px solid #e0e4f0;
+    border-radius: 8px;
+    padding: 12px 20px;
+    text-align: center;
+  }
+  .stat-n { font-size: 22pt; font-weight: 700; color: #e94560; }
+  .stat-l { font-size: 7.5pt; color: #888; margin-top: 2px; }
+
+  /* ── 本文 ── */
+  .content { padding: 32px 48px; max-width: 820px; margin: 0 auto; }
+
+  h2.section {
+    font-size: 14pt;
+    font-weight: 700;
+    color: #0f3460;
+    border-left: 4px solid #e94560;
+    padding: 8px 0 8px 14px;
+    margin: 36px 0 14px;
+  }
+  h2.section .sn { color: #e94560; font-size: 10.5pt; margin-right: 6px; }
+
+  h3 {
+    font-size: 11pt;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin: 22px 0 8px;
+    padding-bottom: 4px;
+    border-bottom: 1.5px dashed #ccd;
+  }
+
+  p { margin-bottom: 10px; }
+  ul { padding-left: 20px; margin-bottom: 10px; }
+  li { margin-bottom: 4px; }
+
+  /* ── BOX ── */
+  .key-box {
+    background: #f0f4ff;
+    border-left: 4px solid #0f3460;
+    border-radius: 0 6px 6px 0;
+    padding: 13px 18px;
+    margin: 14px 0;
+  }
+  .key-box .lbl { font-size: 7.5pt; font-weight: 700; color: #0f3460; letter-spacing: 0.15em; margin-bottom: 5px; }
+
+  .ng-box {
+    background: #fff5f5;
+    border-left: 4px solid #e94560;
+    border-radius: 0 6px 6px 0;
+    padding: 13px 18px;
+    margin: 14px 0;
+  }
+  .ng-box .lbl { font-size: 7.5pt; font-weight: 700; color: #e94560; letter-spacing: 0.15em; margin-bottom: 5px; }
+
+  .script-box {
+    background: #fff;
+    border: 1.5px solid #0f3460;
+    border-top: 3px solid #e94560;
+    border-radius: 6px;
+    padding: 22px 22px 16px;
+    margin: 18px 0;
+    font-size: 10pt;
+    line-height: 2.1;
+    position: relative;
+  }
+  .script-box::before {
+    content: "実践スクリプト";
+    position: absolute;
+    top: -11px; left: 14px;
+    background: #e94560;
+    color: white;
+    font-size: 7.5pt;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 3px;
+    letter-spacing: 0.1em;
+  }
+  .script-box .hl { color: #e94560; font-weight: 700; }
+
+  /* ── テーブル ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 9.5pt;
+  }
+  th {
+    background: #fff;
+    color: #0f3460;
+    border-bottom: 2px solid #0f3460;
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 700;
+  }
+  td { padding: 8px 12px; border-bottom: 1px solid #e0e4f0; }
+  tr:nth-child(even) td { background: #f7f8fc; }
+
+  /* ── ステップ ── */
+  .step-list { list-style: none; padding: 0; margin: 12px 0; }
+  .step-list li {
+    display: flex; gap: 12px; align-items: flex-start;
+    margin-bottom: 8px; padding: 10px 14px;
+    background: #f7f8fc; border-radius: 6px;
+  }
+  .step-num {
+    background: #fff; color: #0f3460;
+    border: 2px solid #0f3460;
+    font-size: 8.5pt; font-weight: 700;
+    min-width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px;
+  }
+
+  /* ── データテーブル ── */
+  .data-table { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 14px 0; }
+  .data-table th { background: #fff; color: #0f3460; border-bottom: 2px solid #0f3460; padding: 7px 12px; font-weight: 700; text-align: left; }
+  .data-table td { padding: 7px 12px; border-bottom: 1px solid #e8eaf0; }
+  .data-table tr:nth-child(even) td { background: #f7f8fc; }
+  .data-table .big { font-size: 11pt; font-weight: 700; color: #e94560; }
+
+  /* ── フッター ── */
+  .footer {
+    text-align: right; font-size: 7.5pt; color: #aaa;
+    margin-top: 44px; padding-top: 8px;
+    border-top: 1px solid #dde;
+  }
+
+  hr.divider { border: none; border-top: 1px solid #e0e4f0; margin: 28px 0; }
+
+  /* ── スマホ対応 ── */
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 14px 0; }
+  .table-wrap table { margin: 0; }
+
+  @media (max-width: 768px) {
+    body { font-size: 15px; line-height: 1.8; }
+
+    .cover { padding: 40px 20px 40px 16px; border-left-width: 5px; }
+    .cover h1 { font-size: 22pt; }
+    .cover .subtitle { font-size: 11pt; }
+    .toc-box { max-width: 100%; padding: 16px; }
+
+    .chapter-cover { padding: 32px 20px 32px 16px; min-height: auto; margin-top: 24px; }
+    .chapter-cover h2 { font-size: 17pt; }
+    .chapter-cover .stats { flex-wrap: wrap; gap: 12px; }
+    .stat-box { flex: 1 1 40%; }
+    .stat-n { font-size: 18pt; }
+
+    .content { padding: 20px 16px; }
+    h2.section { font-size: 13pt; padding: 7px 0 7px 12px; margin: 28px 0 12px; }
+    h3 { font-size: 11pt; margin: 18px 0 7px; }
+
+    table { font-size: 8.5pt; }
+    th, td { padding: 7px 9px; }
+
+    .key-box, .ng-box { padding: 11px 14px; }
+    .script-box { padding: 18px 14px 14px; font-size: 9.5pt; line-height: 1.9; }
+
+    .step-list li { padding: 9px 12px; gap: 10px; }
+
+    .data-table th, .data-table td { padding: 6px 9px; font-size: 8.5pt; }
+    .data-table .big { font-size: 10pt; }
+
+    .footer { font-size: 7pt; margin-top: 28px; }
+  }
+
+  @media (max-width: 480px) {
+    .cover h1 { font-size: 19pt; }
+    .chapter-cover h2 { font-size: 15pt; }
+    h2.section { font-size: 12pt; }
+    table { font-size: 8pt; }
+    th, td { padding: 6px 7px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ▼ 表紙 -->
+<div class="cover">
+  <div class="label">SALES BIBLE ── ABRIDGED EDITION</div>
+  <h1>営業バイブル<br>抜粋版</h1>
+  <div class="subtitle">── 60分講義テキスト ──</div>
+  <div class="meta">
+    対象：チームメンバー（営業経験あり）<br>
+    所要時間：60分<br>
+    更新日：2026年5月
+  </div>
+
+  <div class="toc-box">
+    <div class="toc-title">60分タイムライン</div>
+    <table>
+      <tr><td>0〜5分</td><td>導入：重要データ＆キーワード早見表</td></tr>
+      <tr><td>5〜13分</td><td>【1-6】営業のセンスとは何か──地獄トーク</td></tr>
+      <tr><td>13〜27分</td><td>【2章】雑談の型・ヒアリングNG・トップ5トーク</td></tr>
+      <tr><td>27〜42分</td><td>【3章】ベネフィット・利点話法・脳への届け方</td></tr>
+      <tr><td>42〜60分</td><td>【4章】クロージング・反論処理・マジックワード</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ▼ 導入：重要データ＆キーワード -->
+<div class="content page-break">
+
+  <h2 class="section">導入：重要データ＆キーワード早見表</h2>
+
+  <h3>重要データ</h3>
+  <table class="data-table">
+    <tr><th>データ</th><th>数値</th><th>出典</th></tr>
+    <tr><td>後返事の契約率</td><td class="big">13%以下</td><td>営業統計</td></tr>
+    <tr><td>損失回避の強さ</td><td class="big">利得の約2倍</td><td>プロスペクト理論</td></tr>
+    <tr><td>忘却率（1時間後）</td><td class="big">56%</td><td>エビングハウス</td></tr>
+    <tr><td>忘却率（1日後）</td><td class="big">74%</td><td>エビングハウス</td></tr>
+    <tr><td>選択肢24種→購入率</td><td class="big">3%</td><td>ジャムの法則</td></tr>
+    <tr><td>選択肢6種→購入率</td><td class="big">30%</td><td>ジャムの法則</td></tr>
+    <tr><td>BYAF法の承諾率向上</td><td class="big">2倍</td><td>西イリノイ大学</td></tr>
+    <tr><td>先回りトーク成功率</td><td class="big">99〜100%</td><td>現場実測データ</td></tr>
+  </table>
+
+  <h3>心理学キーワード早見表</h3>
+  <table>
+    <tr><th>キーワード</th><th>意味</th><th>使う場面</th></tr>
+    <tr><td>プロスペクト理論</td><td>損失は利得の2倍強い</td><td>1章・3章・4章</td></tr>
+    <tr><td>返報性の原理</td><td>先に与えた者が返してもらえる</td><td>2章・3章</td></tr>
+    <tr><td>一貫性の法則</td><td>一度言ったことを守ろうとする</td><td>3章・4章</td></tr>
+    <tr><td>バンドワゴン効果</td><td>多数派と同じ行動を取りたい</td><td>3章・4章</td></tr>
+    <tr><td>ウインザー効果</td><td>第三者の声が信頼される</td><td>3章・4章</td></tr>
+    <tr><td>エビングハウスの忘却曲線</td><td>1時間後56%忘れるが価格は忘れない</td><td>3章・4章</td></tr>
+    <tr><td>エンドルフィン</td><td>自慢話で快楽成分が出る</td><td>2章</td></tr>
+    <tr><td>現状維持バイアス</td><td>めんどくさいから現状のまま</td><td>4章</td></tr>
+    <tr><td>先回りトーク</td><td>断っていい→イエス→よかったらやって→イエス</td><td>1章・4章</td></tr>
+    <tr><td>地獄トーク</td><td>損を訴えるトーク（天国トークの2倍効く）</td><td>1章・3章・4章</td></tr>
+  </table>
+
+  <div class="footer">営業バイブル 抜粋版 ── 60分講義テキスト　2026年版</div>
+</div>
+
+<!-- ▼ 第1章：マインドセット -->
+<div class="chapter-cover page-break">
+  <div class="ch-num">CHAPTER 01</div>
+  <h2>マインドセット</h2>
+  <p class="ch-desc">
+    アメリカのトップセールス3000人の共通点。<br>
+    天国トークだけでは商品の半分の力しか使っていない。<br>
+    地獄トーク×天国トークの黄金構造で2倍の成果を出す。
+  </p>
+  <div class="stats">
+    <div class="stat-box"><div class="stat-n">×2</div><div class="stat-l">地獄トークの威力</div></div>
+    <div class="stat-box"><div class="stat-n">6倍</div><div class="stat-l">トップセールスの売上差</div></div>
+  </div>
+</div>
+
+<div class="content">
+
+  <h2 class="section"><span class="sn">1-6</span>営業のセンスとは何か ── 地獄トーク</h2>
+
+  <h3>アメリカのトップセールス3000人調査</h3>
+  <p>1位「自信があること」、2位「嫌味が言えること（人の嫌がることが言えること）」</p>
+
+  <h3>天国トーク vs 地獄トーク</h3>
+  <table>
+    <tr><th>種類</th><th>内容</th><th>効果</th></tr>
+    <tr><td><strong>天国トーク</strong>（得を訴える）</td><td>「これを買ったらこうなりますよ」</td><td>基準（1倍）</td></tr>
+    <tr><td><strong>地獄トーク</strong>（損を訴える）</td><td>「これを手にしなかったらこうなっちゃうよ」</td><td><strong style="color:#e94560">約2倍の効果</strong></td></tr>
+  </table>
+
+  <div class="key-box">
+    <div class="lbl">プロスペクト理論</div>
+    人は「得ること」よりも「失うこと」を約<strong>2倍強く</strong>感じる。<br>
+    ポジティブだけでは商品の半分の力しか使っていない。
+  </div>
+
+  <h3>美容エステのトップセールス実例</h3>
+  <p>2位の売上の6倍を達成したトップセールス女性のトーク：</p>
+
+  <div class="ng-box">
+    <div class="lbl">普通の営業（天国トーク）</div>
+    「エステをやってお肌が綺麗になったら海で可愛い水着も着られますし、彼氏さんも喜んでくれますよ」
+  </div>
+
+  <div class="script-box">
+    <span class="hl">【トップセールス（地獄トーク）】</span><br>
+    「男性って細かいところまで見てるんですよ。シミ1つで気持ちが冷めるんですよ。荒れた肌を見ただけでも勝手に気持ちが冷める生き物。これが男なんです。もしですよ、○○さん、大好きになった彼にデートに誘われて、そんなところを見られて気持ちが冷められて、<span class="hl">突然連絡が取れなくなったら気分どうですか？</span>」
+  </div>
+
+  <h3>地獄トーク→天国トークの黄金構造</h3>
+  <ol class="step-list">
+    <li><div class="step-num">1</div><div>ヒアリングで悩みを把握</div></li>
+    <li><div class="step-num">2</div><div>このままだとどうなるかという嫌なイメージを伝える</div></li>
+    <li><div class="step-num">3</div><div>安いものを選んだらどうなるか、どういう後悔をするか伝え続ける</div></li>
+    <li><div class="step-num">4</div><div>「そうはなりたくない」「後悔したくない」という気持ちが頭に入り込む</div></li>
+    <li><div class="step-num">5</div><div><strong>最後に少しの天国：</strong>暗く淀んだ目の前に一筋の光が見える</div></li>
+    <li><div class="step-num">6</div><div>「私に全て任せたら大丈夫」と笑顔で言う</div></li>
+  </ol>
+
+  <div class="key-box">
+    <div class="lbl">黄金の一言</div>
+    「暗い淀んだ絵の中に1筋の光が見えると輝いて見える。だから掴み取ろうとするし飛び込もうとする。それが結果的に契約になる」
+  </div>
+
+  <h3>自己診断チェック</h3>
+  <table>
+    <tr><th>要素</th><th>内容</th><th>売れない人の傾向</th></tr>
+    <tr><td>① 商品・サービスの特徴</td><td>スペック説明</td><td>多すぎる</td></tr>
+    <tr><td>② 天国の話（得を訴える）</td><td>ポジティブ訴求</td><td>多すぎる</td></tr>
+    <tr><td>③ 地獄の話（損を訴える）</td><td>ネガティブ訴求</td><td><strong style="color:#e94560">圧倒的に不足</strong></td></tr>
+  </table>
+
+  <div class="footer">営業バイブル 抜粋版 ── 第1章</div>
+</div>
+
+<!-- ▼ 第2章：アイスブレイク・ヒアリング -->
+<div class="chapter-cover page-break">
+  <div class="ch-num">CHAPTER 02</div>
+  <h2>アイスブレイク・ヒアリング</h2>
+  <p class="ch-desc">
+    雑談の目的はたった1つ──心の扉を開くこと。<br>
+    自慢話が始まったらほぼ契約になる。<br>
+    ヒアリングは聞く技術でなく「聞かれる状態作り」だ。
+  </p>
+</div>
+
+<div class="content">
+
+  <h2 class="section"><span class="sn">2-4</span>雑談で心の扉を開く「現在→過去→未来」の型</h2>
+
+  <div class="key-box">
+    <div class="lbl">雑談の唯一の目的</div>
+    「雑談の目的はたった1つ。<strong>心の扉を開くこと</strong>。それ以外に目的はない。」<br>
+    最初の5分で扉が開かないと、「もういいから商品の話聞かせて」と言われる。これが最悪のパターン。
+  </div>
+
+  <h3>エンドルフィンの科学</h3>
+  <p>人に話を聞いてもらうとエンドルフィン（快楽成分）が脳から出る。<strong>快楽成分が1番ドバドバ出る瞬間──それは自慢話をしている時。</strong></p>
+
+  <div class="key-box">
+    <div class="lbl">自慢話 → 返報性 → 契約の流れ</div>
+    お客様が自慢話をする<br>
+    → 営業マンが「え、そうなんですか！すごい！もっと聞かせてください。」<br>
+    → 快楽成分ドバドバ → 心の扉パッカーン<br>
+    → 返報性が働く：喜ばせてもらったから、次は営業マンを喜ばせようとする → <strong>契約の流れ</strong>
+  </div>
+
+  <p>「自慢話が始まったら商談は適当でもいい。自慢話を30分でも1時間でも聞き続けてあげること。<strong>理由は、もうほぼ契約になるから。</strong>」</p>
+
+  <h3>雑談の型：現在 → 過去 → 未来</h3>
+
+  <ol class="step-list">
+    <li>
+      <div class="step-num">1</div>
+      <div><strong>現在（入り口）：</strong>「今日お休みですかからの、『じゃ、普段ってお休みは何されてるんですか？』これが1番基本の型。」</div>
+    </li>
+    <li>
+      <div class="step-num">2</div>
+      <div><strong>現在を5W1Hで掘る：</strong>「いつ、どこで、誰と、なんで、何を、どうやって」でどんどん掘り下げる。オウム返し＋オーバーリアクションを繰り返すだけで快楽成分が出始める。</div>
+    </li>
+    <li>
+      <div class="step-num">3</div>
+      <div><strong>過去（自慢への入り口）：</strong>「○○さんの中でその7年間されてきた中で、<strong>1番良かったなっていう思い出って何ですか？</strong>」<br>「○○さんの中で」が絶対に外せない一言。趣味のガチ勢と比較させず、その人なりの自慢話に入れる。</div>
+    </li>
+    <li>
+      <div class="step-num">4</div>
+      <div><strong>自慢話を聞く（絶対ルール：会話泥棒をしない）：</strong>「自分と同じ趣味が出たら、自分も喋り出しちゃう営業マンもいるが、それはご法度。絶対に押し殺して聴くに徹してください」</div>
+    </li>
+    <li>
+      <div class="step-num">5</div>
+      <div><strong>未来：</strong>「色々聞かせてもらってありがとうございます。本当にお好きなんですね。ちなみに今後はこうしていきたいなと思ったらどんなことがあるんですか？」──ワクワクさせて終わらせる。</div>
+    </li>
+  </ol>
+
+  <hr class="divider">
+
+  <h2 class="section"><span class="sn">2-5</span>ヒアリングでやってはいけないこと3選</h2>
+
+  <div class="ng-box">
+    <div class="lbl">NG1：ノーの選択肢を残す質問をする</div>
+    「塾などお考えではありませんか？」<br>→ 「考えていません」という答えを最初から用意させてしまう。
+  </div>
+
+  <div class="key-box">
+    <div class="lbl">改善：イエスセット</div>
+    「小学生になって勉強を見るのって大変ですよね」→「そうなんですよ」<br>
+    「放課後に宿題を見てくれる環境があったら楽できそうですよね」→「確かに助かりますね」<br>
+    「実はそんなご家庭の負担を減らせる塾があるんです」
+  </div>
+
+  <div class="ng-box">
+    <div class="lbl">NG2：信頼関係が出来る前にいきなり踏み込む</div>
+    お金・家族・プライベートな悩みを初対面でいきなり聞くと「この人怖い」という印象を与える。<br>
+    クッション言葉を使う：「大事なことなのであえてお伺いしますが」「個人的な意見で構いませんので教えていただけますか」
+  </div>
+
+  <div class="ng-box">
+    <div class="lbl">NG3：相手の話を聞いていない</div>
+    「次は何を聞こうか」と考えながら聞いていると頷きが遅れ、相手はそれを感じ取る。
+  </div>
+
+  <div class="key-box">
+    <div class="lbl">傾聴の3要素</div>
+    ① <strong>頷く</strong>：タイミングよく、深く<br>
+    ② <strong>相槌</strong>：「そうなんですね」「なるほど」「それは大変でしたね」<br>
+    ③ <strong>目を見る</strong>：視線を合わせ続ける<br><br>
+    「ヒアリングは聞く技術ではなく、<strong>聞かれる状態作り</strong>です」
+  </div>
+
+  <hr class="divider">
+
+  <h2 class="section"><span class="sn">2-12</span>トップセールスが使うヒアリングトーク5選</h2>
+
+  <p>お客様自身も気づいていない課題に、お客様自身で気づいてもらうための5つのトーク。</p>
+
+  <table>
+    <tr><th>質問</th><th>目的</th></tr>
+    <tr><td>「いつからですか？」</td><td>悩みの深さ・期間を明確化（過去に振る）</td></tr>
+    <tr><td>「今後はどのようにしたいですか？」</td><td>理想のストーリーを引き出す（未来に飛ばす）</td></tr>
+    <tr><td>「他にはありますか？」</td><td>新たな気づき・自然な話題転換</td></tr>
+    <tr><td>「そもそもなぜそう思ったのですか？」</td><td>原点に立ち戻り、決断を促す（俯瞰）</td></tr>
+    <tr><td>「具体的には？」</td><td>真のボトルネックを引き出す</td></tr>
+  </table>
+
+  <div class="script-box">
+    <span class="hl">「ちょっと家計が苦しくて…」への対応</span><br>
+    「ご家計が苦しいとどうしても一歩を踏み出しづらいですよね。それなら○○さん、<span class="hl">この商品の話を聞こうと思った原点に立ち戻って</span>みましょう。<span class="hl">そもそもなぜこの商品の話を聞こうと思ったんですか？</span>」
+  </div>
+
+  <div class="footer">営業バイブル 抜粋版 ── 第2章</div>
+</div>
+
+<!-- ▼ 第3章：プレゼンテーション -->
+<div class="chapter-cover page-break">
+  <div class="ch-num">CHAPTER 03</div>
+  <h2>プレゼンテーション</h2>
+  <p class="ch-desc">
+    お客様は商品自体には興味がない。<br>
+    我々が思っている数十倍、興味がないと思った方がいい。<br>
+    買っているのはベネフィット（購入後の未来）だ。
+  </p>
+  <div class="stats">
+    <div class="stat-box"><div class="stat-n">10倍</div><div class="stat-l">コーヒー価格差（200円→2000円）</div></div>
+    <div class="stat-box"><div class="stat-n">×2</div><div class="stat-l">損失の訴求効果</div></div>
+  </div>
+</div>
+
+<div class="content">
+
+  <h2 class="section"><span class="sn">3-2</span>何でも売れるセールストーク ── ベネフィットを売れ</h2>
+
+  <div class="key-box">
+    <div class="lbl">最重要原則</div>
+    <strong>お客様は商品自体には興味がない</strong><br>
+    お客様が買っているのは<strong>ベネフィット（購入後の未来）</strong>だ。
+  </div>
+
+  <h3>コンビニのコーヒー vs ホテルラウンジのコーヒー</h3>
+  <table>
+    <tr><th>場所</th><th>価格</th><th>お客様が買っているもの</th></tr>
+    <tr><td>コンビニのコーヒー</td><td>約200円</td><td>コーヒー</td></tr>
+    <tr><td>ホテルのラウンジ</td><td>約2,000円</td><td>上質な時間・格式高い雰囲気</td></tr>
+  </table>
+  <p>同じコーヒーなのに価格が10倍違う。<strong>お客様はコーヒー自体を買っているわけではない。</strong></p>
+
+  <div class="ng-box">
+    <div class="lbl">❌ 商品説明型（売れないトーク）</div>
+    「このコーヒーはキリマンジャロコーヒーです。標高5000m以上の山で栽培された豆を使っており、世界3大コーヒーの1つと言われています」<br>→ 「あ、そうなんや」で終わってしまう。
+  </div>
+
+  <div class="script-box">
+    <span class="hl">○ ベネフィット型（売れるトーク）</span><br>
+    「ぜひうちのコーヒーを頼む際は<span class="hl">特別な人との打ち合わせ</span>でお使いください。格式高いホテルで座席が離れていますので、話している声が隣の人に聞こえることもありません。一流のサービスを提供しておりますので、特別な人と心地いい時間を過ごせます。<span class="hl">きっと感動してくれるはずなので、打ち合わせもいい方向に進みますよ</span>」
+  </div>
+
+  <div class="key-box">
+    <div class="lbl">普遍的な購買心理</div>
+    人間の根本的な心理として、<strong>今の状態よりいい未来が欲しい</strong>という欲求が全員にある。<br>
+    理想の未来が手に入るとイメージできれば、<strong>どんな商品であろうが、どれだけ高額であろうが買ってくれる</strong>。
+  </div>
+
+  <hr class="divider">
+
+  <h2 class="section"><span class="sn">3-3</span>利点話法 ──「だから何？」を繰り返す</h2>
+
+  <h3>セールスポイント ≠ 利点</h3>
+  <table>
+    <tr><th>区分</th><th>定義</th></tr>
+    <tr><td><strong>セールスポイント</strong></td><td>商品の特徴・性質、他社と差別化される点</td></tr>
+    <tr><td><strong>利点</strong></td><td>セールスポイントから得られる<strong>お客様の利益</strong></td></tr>
+  </table>
+
+  <table>
+    <tr><th>セールスポイント（売り手）</th><th>→ だから何？ →</th><th>利点（お客様）</th></tr>
+    <tr><td>1対1の指導がある</td><td>→</td><td>英語が早く話せるようになる</td></tr>
+    <tr><td>駅徒歩2分</td><td>→</td><td>雨でも家がすぐつく・気が楽</td></tr>
+    <tr><td>このビールは糖質0%</td><td>→</td><td>飲んでも太らない</td></tr>
+  </table>
+
+  <div class="key-box">
+    <div class="lbl">魔法のフレーズ</div>
+    「<strong>だから何？ だから何？</strong>」を何度も繰り返す。最終的に必ず利点に行き着く。
+  </div>
+
+  <p>「我々パパたちは『ぬいぐるみ』を買っているわけじゃない。帰った時の<strong>『パパありがとう』っていう娘の笑顔を買っているんだ</strong>」</p>
+  <p>保険営業も同じ。「だから何？」を繰り返すと最後は<strong>安心</strong>にたどり着く。顧客は「保険」を買っているのではなく「<strong>安心</strong>」を買っている。</p>
+
+  <hr class="divider">
+
+  <h2 class="section"><span class="sn">3-14</span>相手の脳にダイレクトに届ける5つの技術</h2>
+
+  <div class="ng-box">
+    <div class="lbl">危険な状態</div>
+    よかれと思って丁寧に説明していても、相手の脳は省エネモードに入り、あなたの声を<strong>ただの背景音として処理し始める</strong>。<br>
+    ボクシングで言えばガードの上から一生懸命パンチを打っているようなもの。どれだけ打っても相手はノーダメージだ。
+  </div>
+
+  <ol class="step-list">
+    <li>
+      <div class="step-num">1</div>
+      <div>
+        <strong>意外性が脳の門番を黙らせる</strong><br>
+        脳は予測できる情報をスルーし、予測不能な情報だけにフォーカスする。<br>
+        住宅営業マンの例：「実は家を建てた後に後悔する理由の第1位は、間取りでも金額でもなく、<strong>住んで3ヶ月後の結露</strong>なんです」<br>
+        → 脳が「これは知らないとまずい」とアラートを出した瞬間、お客様の目がパッと変わった。
+      </div>
+    </li>
+    <li>
+      <div class="step-num">2</div>
+      <div>
+        <strong>地図を見せて脳のストレスを奪う</strong><br>
+        「今日は10分だけお時間ください。<strong>3つのポイントに絞ってお伝えし、最後にご判断を仰ぎます</strong>」<br>
+        → 「いつ終わるか分からない恐怖」から解放され、情報を吸収する準備が整う。
+      </div>
+    </li>
+    <li>
+      <div class="step-num">3</div>
+      <div>
+        <strong>スペックよりも「心の報酬」を語る</strong><br>
+        意思決定は論理ではなく、常に感情が主導している。<br>
+        保険契約者の言葉：「病室で不安だった時に『これで家族の生活は大丈夫だ』と心から安心できたわ。<strong>あの瞬間の安堵感が1番の価値でしたね</strong>」<br>
+        → 目の前のお客様も一瞬黙って自身の家族を思い浮かべた。
+      </div>
+    </li>
+    <li>
+      <div class="step-num">4</div>
+      <div>
+        <strong>脳の現状維持バイアスを味方につける</strong><br>
+        ❌「今日から毎日1時間勉強しましょう」→ 連敗<br>
+        ○「今の生活は一切変えなくていいです。<strong>寝る前の歯磨きの時だけ、この音声を流してください</strong>」→ 今の習慣に乗せる提案に変えた瞬間、契約が取れるように
+      </div>
+    </li>
+    <li>
+      <div class="step-num">5</div>
+      <div>
+        <strong>得ではなく、隠れた損を暴く</strong><br>
+        ❌「家庭教師がいると楽しく勉強ができますよ」→ お客様は動かない<br>
+        ○「<strong>勉強が嫌いなまま時間が過ぎていくと、自信を失う</strong>という心の損失が1番大きいんです」<br>
+        → 損に訴えかけた途端、親御さんが「子供を守りたい」と感じ、一気に成約率が上がった
+      </div>
+    </li>
+  </ol>
+
+  <div class="footer">営業バイブル 抜粋版 ── 第3章</div>
+</div>
+
+<!-- ▼ 第4章：クロージング・反論処理 -->
+<div class="chapter-cover page-break">
+  <div class="ch-num">CHAPTER 04</div>
+  <h2>クロージング・反論処理</h2>
+  <p class="ch-desc">
+    「後追い」の契約率は13%以下。<br>
+    静かにフェードアウトするお客様を、その場で決断させることが最善の選択だ。<br>
+    心理学が証明した設計で「考えます」を突き破る。
+  </p>
+  <div class="stats">
+    <div class="stat-box"><div class="stat-n">13%</div><div class="stat-l">後追い契約率（上限）</div></div>
+    <div class="stat-box"><div class="stat-n">×2</div><div class="stat-l">損失は利得の2倍強い</div></div>
+    <div class="stat-box"><div class="stat-n">80%</div><div class="stat-l">正しい切り返しで「考えます」が契約に</div></div>
+  </div>
+</div>
+
+<div class="content">
+
+  <h2 class="section"><span class="sn">4-1</span>心理学的基盤：なぜ人は「決断」から逃げたがるのか</h2>
+
+  <h3>現状維持バイアス ── 変化を嫌う脳の本能</h3>
+  <p>「考えます」「検討します」「一旦持ち帰ります」という言葉の背後にある本音は、ほぼ例外なく<strong>「めんどくさい」</strong>の一語に凝縮される。商品が悪いのでも、営業マンが嫌いなのでもない。</p>
+
+  <div class="key-box">
+    <div class="lbl">重要な示唆</div>
+    <strong>コストが安いほど現状維持バイアスは強くなる。</strong><br>
+    「たかだか月3000円のこと、また今度でいいや」──これが低単価商品営業の最大の難関。
+  </div>
+
+  <h3>プロスペクト理論の応用 ── ネガティブを2倍使う</h3>
+  <table>
+    <tr><th>訴求の種類</th><th>例文</th><th>効果</th></tr>
+    <tr><td>ポジティブ訴求</td><td>「これで毎月5万円お得になります」</td><td>基準（1倍）</td></tr>
+    <tr><td>ネガティブ訴求</td><td>「今やらないと毎月5万円損し続けます」</td><td><strong style="color:#e94560">約2倍の効果</strong></td></tr>
+    <tr><td>現在進行形の損失</td><td>「今この瞬間もすでに損しています」</td><td><strong style="color:#e94560">最大効果</strong></td></tr>
+  </table>
+
+  <div class="key-box">
+    <div class="lbl">黄金の順番</div>
+    未来の損は想像に過ぎないから逃げられる。<br>
+    <strong>「今すでに損している」という事実からは逃げられない。</strong><br>
+    現在の損失を起点にして、未来の損失を重ねる順番が重要だ。
+  </div>
+
+  <h3>エビングハウスの忘却曲線 ── 価格だけは忘れない</h3>
+  <p>人は1時間後に56%、1日後に74%を忘れる。反論で伝えたメリットも、興奮した感情とともに急速に薄れていく。<strong>しかし価格だけは絶対に忘れない。</strong></p>
+  <p><strong>即決こそが、お客様にとっても最善の選択肢である。</strong>──その確信がクロージングの基盤になる。</p>
+
+  <h3>選択のパラドックス ── 迷わせない設計</h3>
+  <p>ジャムの法則：24種類 → 購入率3%、6種類 → 購入率30%。<strong>クロージング場面での複数プランの提示は迷いを生み出すだけ。理想は2者択一。</strong></p>
+
+  <hr class="divider">
+
+  <h2 class="section"><span class="sn">4-2</span>クロージングを設計する</h2>
+
+  <h3>テストクロージングの実践 ── 一貫性の原理を現場で活かす</h3>
+  <p>商談の途中で「いいですね」と言ったお客様は、最後に「やっぱりやめます」とは言いにくくなる。</p>
+
+  <p><strong>テストクロージングを入れるべき2つのタイミング：</strong></p>
+  <ol class="step-list">
+    <li>
+      <div class="step-num">1</div>
+      <div><strong>商品説明の前</strong><br>「本日商品の説明を聞いてみたいなと思っていただいたポイント、聞いてもいいですか？」</div>
+    </li>
+    <li>
+      <div class="step-num">2</div>
+      <div><strong>料金提示の前</strong><br>「価格は一旦置いといてですね、導入してみたいなというのは感じていただきましたか？」</div>
+    </li>
+  </ol>
+
+  <div class="ng-box">
+    <div class="lbl">NG ─ 絶対にやってはいけないこと</div>
+    「今のタイミングで何か懸念点はありますか？」<br>
+    → お客様の口からネガティブな発言が出ると、一貫性の原理が<strong>逆方向</strong>に働き、契約から遠のく。
+  </div>
+
+  <h3>グラデーション法 ── 「めんどくさい」を2択で突破する</h3>
+  <p>断りの99%の本音は「めんどくさい」。「やりますか？やりませんか？」の二択を突きつけると「やらない」という選択肢が頭に浮かぶ。</p>
+
+  <div class="script-box">
+    「ちなみにお色は白と黒、どっちがいいですか？」<br>
+    → 「ちなみに20Lと30L、どっちですか？」<br>
+    → 「クレカと口座振替なら、どっちですか？」<br>
+    → <span class="hl">「はい、白・20L・クレカですね。ではお名前のご記入だけお願いします」</span>
+  </div>
+
+  <h3>プラスのシャワー ── 脳をポジティブモードに変えてから押す</h3>
+  <ol class="step-list">
+    <li><div class="step-num">1</div><div>「商品自体はいいと思いますか？」→小さなイエスを取る</div></li>
+    <li><div class="step-num">2</div><div>「どの部分が良かったですか？」→<strong>客に喋らせる</strong></div></li>
+    <li><div class="step-num">3</div><div>「なぜその部分が良かったんですか？」→客にさらに喋らせる</div></li>
+    <li><div class="step-num">4</div><div>脳でイメージさせる（過去のお客様とエピソードを添える）</div></li>
+    <li><div class="step-num">5</div><div>プラスが出たことを確認してから背中を押す</div></li>
+  </ol>
+
+  <div class="ng-box">
+    <div class="lbl">絶対NG</div>
+    「それ、めっちゃいいですよね」と自分から言うこと。<strong>客に喋らせることが核心だ。</strong>
+  </div>
+
+  <hr class="divider">
+
+  <h2 class="section"><span class="sn">4-4</span>切り返しは論破ではなく「背中を押す」ことだ</h2>
+
+  <div class="key-box">
+    <div class="lbl">300社以上の企業研修で証明された答え</div>
+    99%の切り返しトークは、お客様の反論に対して<strong>勝とうとしている</strong>。<br>
+    正解は論破ではなく──<strong>「背中を押す」</strong>こと。
+  </div>
+
+  <div class="ng-box">
+    <div class="lbl">NGトーク例（全て論破パターン）</div>
+    「考えたい気持ちも分かるんですけど、健康なうちしか保険には入れないんですよ。明日健康である保証なんてないんです」<br>
+    「この物件、とにかく人気でね、早い者勝ちなんです」<br><br>
+    仮にその場で言い負かして「やります」となっても、<strong>残念ながらキャンセル</strong>だ。
+  </div>
+
+  <h3>切り返しの正解：お客様は「悩んでいる」</h3>
+  <p>お客様は内心、欲しいと思っている。<strong>ただ「どうしようかな」と悩んでいる</strong>。人の購買心理は1つ：いいのは分かったけど<strong>どうしよう</strong>。</p>
+
+  <div class="script-box">
+    <span class="hl">バンジージャンプの比喩</span><br><br>
+    怖くて飛べない人に、どっちが効くか？<br><br>
+    ❌ 丁寧に説明：「怖くても落ちる時間は3秒だけ、死亡事故もない、君も大丈夫」 → 飛ばない<br><br>
+    ○ 背中を押す：「<span class="hl">頑張れ、俺も怖かったけど飛べたから、お前も絶対飛べるはずや、頑張れ</span>」 → 飛ぶ
+  </div>
+
+  <div class="key-box">
+    <div class="lbl">現場で証明された事実</div>
+    正しい切り返しをしただけで、<strong>「考えます」の8割は契約が取れる</strong>。<br>
+    もし取れていないなら、切り返しを改善すれば必ず取れる。それは取りこぼしだ。
+  </div>
+
+  <hr class="divider">
+
+  <h2 class="section"><span class="sn">4-5</span>切り返しの「型」── 深い共感 → 納得しない → 訴求</h2>
+
+  <p>切り返しはトークではなく<strong>型</strong>が9割。まず型を体に入れる。トークはその上に乗せる。</p>
+
+  <table>
+    <tr><th>ステップ</th><th>内容</th></tr>
+    <tr><td><strong>1</strong></td><td><strong>反応ではなく共感する</strong>（深い共感）</td></tr>
+    <tr><td><strong>2</strong></td><td><strong>共感はせよ、ただし納得はするな</strong>（心の中では「だから何？」）</td></tr>
+    <tr><td><strong>3</strong></td><td><strong>最後は訴求する</strong>（背中を押す決め台詞で締める）</td></tr>
+  </table>
+
+  <h3>型1：「深い共感」を返す</h3>
+
+  <div class="ng-box">
+    <div class="lbl">❌ 反応（共感ではない）</div>
+    「そうですよね、一社目ですもんね。ちなみに他はどこで検討される感じですか？」<br>
+    → お客様から見ると「右から左に流された」としか感じない。
+  </div>
+
+  <div class="script-box">
+    <span class="hl">○ 深い共感</span><br>
+    「あ、そうですよね。なかなか1社目で決めるって難しいですよね。<span class="hl">めっちゃ分かります</span>。あの、私もね、逆やったらもう色々見たいんで、もう○○さんのお気持ち<span class="hl">めちゃくちゃ分かります</span>」<br><br>
+    「分かります、分かります、めっちゃ分かります」<strong>ぐらい繰り返してようやく共感</strong>。
+  </div>
+
+  <div class="key-box">
+    <div class="lbl">脳科学的な根拠</div>
+    脳は常に「<strong>敵か味方か</strong>」を判定し続けている。脳が「敵」と判定した相手の話は、何を喋っても入ってこない。<br>
+    切り返しの一発目で<strong>「この人は味方や」と判定させる</strong>ことが、すべての出発点。
+  </div>
+
+  <h3>型2：共感はせよ、ただし納得はするな</h3>
+
+  <div class="ng-box">
+    <div class="lbl">❌ 共感 → 納得してしまう失敗例</div>
+    客「最近新しい車を買って、今はちょっと余裕がないんですよね」<br>
+    営「あ、そうでしたか……なるほど、じゃあ難しいですね」<br><br>
+    納得してしまった瞬間、切り返しのパワーは半減以下になる。
+  </div>
+
+  <div class="key-box">
+    <div class="lbl">正解 ─ 内外ギャップを保つ</div>
+    表面：「なるほど、分かります。そういう理由だと、なかなか今日決めるって難しいですよね。教えていただいてありがとうございます」<br>
+    心の中：<strong>「だから何？それとこれは別やんけ」</strong>
+  </div>
+
+  <h3>型3：最後は必ず訴求で締める</h3>
+
+  <div class="ng-box">
+    <div class="lbl">❌ 主張だけで終わるパターン</div>
+    「費用対効果的に非常にいいんです。いろんな方が喜んでいただいてます。<strong>どうでしょうか？</strong>」<br>
+    → 「どうでしょうか？」は決断を相手に丸投げしているだけだ。
+  </div>
+
+  <div class="script-box">
+    <span class="hl">○ 訴求で締める</span><br>
+    「しっかり費用対効果は出ますから、<span class="hl">これでご決断ください</span>。いいなと思ってるなら、<span class="hl">この場で私に任せてください</span>」
+  </div>
+
+  <div class="key-box">
+    <div class="lbl">最強の買う理由</div>
+    お客様が最終的に動く理由のトップ──<strong>「営業さんがそこまで言うなら」</strong><br>
+    訴求とは、お客様にこの言葉を渡す行為でもある。
+  </div>
+
+  <hr class="divider">
+
+  <h2 class="section"><span class="sn">4-6</span>よくあるお断り3つの攻略法</h2>
+
+  <h3>型1：「高い」と言われた時</h3>
+
+  <div class="key-box">
+    <div class="lbl">ルール1：驚くこと（共感ではなく）</div>
+    「高い」に共感すればするほど、お客様の中でその金額の高さが膨らんでいく。<br><br>
+    正しいアプローチ：<strong>「えっ、高いですか？そんな高いですかね？」</strong><br>
+    → お客様の中に「えっ？」という疑問が生まれる。その後、初めて共感に入る。
+  </div>
+
+  <div class="key-box">
+    <div class="lbl">ルール2：時間軸を伸ばして金額を細分化する</div>
+    「このリフォームは15年持つイメージですね。150万円を15年で割ったら、年間約10万円。月々8,333円。1日で割ったら大体<strong>280円</strong>くらいですね。つまり、<strong>1日約280円で綺麗なお家が手に入る</strong>ということなんですよ」<br><br>
+    お客様が日常で使うような金額レベルにまで落とし込む。
+  </div>
+
+  <h3>型2：「他でやってる」「他社と比較したい」と言われた時</h3>
+
+  <div class="key-box">
+    <div class="lbl">必須ワード1</div>
+    「ちなみに、○○さんは<strong>いいなと思っていただけましたか？</strong>」<br>
+    → 「いいなと思っているから、だからこそ追加で提案している」という論理を作るため。イエスがなければ、その後の提案は単なる押し売りになってしまう。
+  </div>
+
+  <div class="key-box">
+    <div class="lbl">必須ワード2</div>
+    イエスを取った後：「<strong>ちょうど良かったです。</strong>既に○○されているからこそ、弊社でも是非……」<br>
+    → 認知的不協和を起こし、営業マンの理由がすんなり入ってくる。
+  </div>
+
+  <h3>型3：「相見積もりしたい」と言われた時</h3>
+  <p>お客様の心理：<strong>1円でも損したくない</strong>（損失回避の法則）。</p>
+  <p><strong>特別性・限定性・緊急性</strong>の3つを訴求して、「今決めない方が損しそう」という認識を作る。</p>
+
+  <table>
+    <tr><th>要素</th><th>トーク例</th></tr>
+    <tr><td><strong>特別性</strong></td><td>「○○様の特別価格として提出させていただいています」</td></tr>
+    <tr><td><strong>限定性</strong></td><td>「○○様のエリア限定で定期メンテナンスも無償でさせていただいています」</td></tr>
+    <tr><td><strong>緊急性</strong></td><td>「本日の即決特典として、20万円分のメンテナンス券もお付けします」</td></tr>
+  </table>
+
+  <h3>まとめ</h3>
+  <table>
+    <tr><th>断り文句</th><th>対応ポイント</th><th>心理学的背景</th></tr>
+    <tr><td>「高い」</td><td>①驚く ②共感 ③時間軸を伸ばす ④細分化</td><td>金額へのリアリティを増す</td></tr>
+    <tr><td>「他でやってる」</td><td>①「いいなと思われましたか？」②「ちょうど良かった」③第三者事例</td><td>認知的不協和が脳をリセット</td></tr>
+    <tr><td>「相見積もりしたい」</td><td>①特別性 ②限定性 ③緊急性</td><td>損失回避の心理を刺激</td></tr>
+  </table>
+
+  <hr class="divider">
+
+  <h2 class="section"><span class="sn">4-11</span>商談中のマジックワード3選</h2>
+
+  <div class="key-box">
+    <div class="lbl">エルマー・ホイラーの研究</div>
+    10万以上の単語の組み合わせを研究・対象人数<strong>1900万人</strong>。<br>
+    トップセールスは上位4つの単語を、<strong>60分の商談中に合計24回以上</strong>使っている。
+  </div>
+
+  <h3>マジックワード1：「大丈夫です」「安心してください」</h3>
+
+  <p>高額になればなるほど、欲しいという購買力が上がると同時に「不安」も上がる。<strong>お客様は不安を口にしないが、心の中では「大丈夫かな」とずっと不安でいっぱいだ。</strong></p>
+
+  <div class="script-box">
+    救急隊員が駆けつけて最初に言う言葉：<br>
+    「<span class="hl">もう大丈夫ですからね、安心してください</span>」<br><br>
+    【使い方】<br>
+    客「これってどうなんですか？」<br>
+    営「<span class="hl">大丈夫です、安心してください</span>。理由はこうこうこうだからですよ。<span class="hl">ですから大丈夫なんです、安心してくださいね</span>」（笑顔で締める）<br><br>
+    お客様はその理由で安心するよりも、<span class="hl">笑顔で「大丈夫です」と言われることに安心する</span>。
+  </div>
+
+  <h3>マジックワード2：「ありがとうございます」</h3>
+
+  <p>ホイラー研究：トップセールスの60分商談中に<strong>平均13回</strong>使われている。</p>
+
+  <div class="key-box">
+    <div class="lbl">目的：感謝ではなく「自信と余裕」を見せるため</div>
+    <strong>悩んだ人は「自信」になびく</strong>。堂々と「ありがとうございます」を言うだけで自信たっぷりに見える。
+  </div>
+
+  <div class="script-box">
+    <span class="hl">最も重要：言われたくないことを言われた時こそ使う</span><br><br>
+    「考えます」と言われた時：<br>
+    ❌「あ、そうですか。どこが気になってますか？」（弱々しい）<br>
+    ○「あ、そうですよね。やっぱり考えたいですよね。分かります。○○様、本音いただいて<span class="hl">ありがとうございます</span>。分かりますね。」<br><br>
+    「何もぶれてませんよ」ぐらいの<span class="hl">余裕</span>を見せる。
+  </div>
+
+  <h3>マジックワード3：「ちょうど良かった」（ジャストライト）</h3>
+
+  <p>お客様の脳がマイナスの時に「どこが気になりますか？」と聞いても、答えはすべてマイナス。「ちょうど良かった」で<strong>マイナスをプラスに強制変換する</strong>。</p>
+
+  <table>
+    <tr><th>お客様の言葉</th><th>返し</th></tr>
+    <tr><td>「考えたい」</td><td>「ちょうど良かったです。考えたいって言ってた人ほど買って良かったと喜んでくれてるんですよ」</td></tr>
+    <tr><td>「高い」</td><td>「ちょうど良かったです。高いって言われたお客さんほど、実は後でめちゃくちゃ喜んでいただいてるんですよ」</td></tr>
+    <tr><td>「忙しい」</td><td>「ちょうど良かったです。忙しいって方ほど、時間を作って良かったわとめちゃくちゃ喜んでいただいてるんですよ」</td></tr>
+  </table>
+
+  <h3>3つのマジックワード まとめ</h3>
+  <table>
+    <tr><th>ワード</th><th>目的</th><th>使いどころ</th></tr>
+    <tr><td><strong>「大丈夫です」「安心してください」</strong></td><td>不安を直接解消</td><td>質問された時・最後の一押し</td></tr>
+    <tr><td><strong>「ありがとうございます」</strong></td><td>自信と余裕を見せる</td><td>言われたくない時こそ使う（13回以上）</td></tr>
+    <tr><td><strong>「ちょうど良かった」</strong></td><td>マイナスをプラスに転換</td><td>断り・反論・ネガティブ発言の直後</td></tr>
+  </table>
+
+  <div class="footer">営業バイブル 抜粋版 ── 第4章　クロージング・反論処理　2026年版</div>
+</div>
+
+<script>
+  document.querySelectorAll('table').forEach(function(t) {
+    if (!t.parentElement.classList.contains('table-wrap') &&
+        !t.parentElement.classList.contains('toc-box') &&
+        !t.closest('.toc-box')) {
+      var wrap = document.createElement('div');
+      wrap.className = 'table-wrap';
+      t.parentNode.insertBefore(wrap, t);
+      wrap.appendChild(t);
+    }
+  });
+</script>
+</body>
+</html>
